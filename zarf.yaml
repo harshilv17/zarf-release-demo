@@ -1,0 +1,16 @@
+apiVersion: zarf.dev/v1beta1
+kind: ZarfPackageConfig
+metadata:
+  name: podinfo-demo
+  description: Demo package for signed release handoff and offline verification
+  version: 0.1.0
+components:
+  - name: podinfo
+    manifests:
+      - name: podinfo
+        namespace: podinfo
+        files:
+          - manifests/deployment.yaml
+          - manifests/service.yaml
+    images:
+      - name: ghcr.io/stefanprodan/podinfo:6.17.0@sha256:fa2f27c1a8561097e5144bfc0853eba6054d743b68b03de4cad4675616ddefb0
