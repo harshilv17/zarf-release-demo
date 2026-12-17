@@ -13,7 +13,7 @@ VER=$(zarf version)
 INIT=${INIT:-$HOME/.zarf-cache/zarf-init-$ARCH-$VER.tar.zst}
 PKG=zarf-package-podinfo-demo-$ARCH-0.1.0.tar.zst
 ISSUER=https://token.actions.githubusercontent.com
-export COSIGN_PASSWORD="" # ponytail: throwaway demo keys; use a KMS key or keyless for a real release
+export COSIGN_PASSWORD="" # throwaway demo keys; a real release should use a KMS key or keyless signing
 
 step() { printf '\n\033[1m=== %s\033[0m\n' "$*"; }
 must_fail() { if "$@"; then echo "UNEXPECTED: that should have failed"; exit 1; else echo "-> rejected, as expected"; fi; }
