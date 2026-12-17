@@ -15,6 +15,8 @@ A producer signs a Zarf package. A consumer with no network checks it, and the c
 | Official init package, identity from the docs | consumer, offline | rejected (see [zarf-dev/zarf#5743](https://github.com/zarf-dev/zarf/issues/5743)) |
 | `zarf package deploy --verify=always`: tampered / wrong key / right key | cluster | refused / refused / deployed |
 
+See also [v1.1.1-consumer-check.md](v1.1.1-consumer-check.md): every artifact the v1.1.1 release publishes, what it is signed with, and what a consumer can actually verify.
+
 Two things the run shows:
 
 - **Keyless verification works fully offline.** The Rekor inclusion proof is in the package's sigstore bundle, and `zarf` falls back to the trusted root embedded in the binary, so the official init package verifies in a container with no network.
